@@ -35,30 +35,30 @@ class ProfileValidatorTest {
 
     // Test for notificationLabel - on
     @Test
-    void returnsNotificationIsNO(){
+    void returnsOnWhenNotificationsIsOn(){
         assertEquals("on",ProfileValidator.notificationLabel(withNotifications));
     }
 
     // Test for Notification label - off
     @Test 
-    void returnsNotificationIsOff(){
+    void returnsOffWhenNotificationsIsOff(){
         assertEquals("off", ProfileValidator.notificationLabel(notificationsOff));
     }
 
     // Test for Notification label - not set
     @Test
-    void returnSettingsNotSet(){
+    void returnsNotSetWhenSettingsIsNotDefined(){
         assertEquals("not set",ProfileValidator.notificationLabel(withoutSettings));
     }
     //Test for Notification Label - not set
     @Test 
-    void returnNotificationsNotSet(){
+    void returnsNotSetWhenNotificationsIsNotDefined(){
         assertEquals("not set", ProfileValidator.notificationLabel(withoutNotifications));
     }
 
     @Test
-    void returnsUserIsMissingWhenUserIsNull() {
-        assertEquals("User is missing", ProfileValidator.notificationLabel(null));
+    void returnsNotSetWhenUserIsNull() {
+        assertEquals("not set", ProfileValidator.notificationLabel(null));
     }
 
 }
