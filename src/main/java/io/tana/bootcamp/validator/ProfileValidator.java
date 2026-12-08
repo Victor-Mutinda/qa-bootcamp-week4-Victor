@@ -19,4 +19,20 @@ public class ProfileValidator {
         }
         return user.getSettings().getNotifications();
     }
+
+    public static String notificationLabel(User user){
+        if (user == null) {
+            return "User is missing";
+        }
+
+        Settings settings = user.getSettings();
+        if (settings == null || settings.getNotifications() == null) {
+            return "not set";
+        }
+
+        return settings.getNotifications() ? "on" : "off";
+    }
 }
+            
+       
+        
