@@ -3,8 +3,6 @@ package io.tana.bootcamp.api;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-import java.util.ArrayList;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 
 public class LegacyToolshopApiTest {
@@ -42,6 +40,13 @@ public class LegacyToolshopApiTest {
             .then().statusCode(200)
             .body("total", greaterThan(0));
     }
+    
+    @Test
+    void categories() {
+        given()
+            .when().get("https://api.practicesoftwaretesting.com/categories")
+            .then().statusCode(200);
+    }
 
     @Test
     void brandsWork() {
@@ -50,13 +55,7 @@ public class LegacyToolshopApiTest {
             .then().body(notNullValue());
     }
 
-    @Test
-    void categories() {
-        // List<String> names = new ArrayList<>();
-        given()
-            .when().get("https://api.practicesoftwaretesting.com/categories")
-            .then().statusCode(200);
-    }
+   
 
     // @Test
     // void searchWorks() {
