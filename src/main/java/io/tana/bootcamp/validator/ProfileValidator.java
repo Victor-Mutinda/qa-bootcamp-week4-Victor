@@ -22,7 +22,7 @@ public class ProfileValidator {
 
     public static String notificationLabel(User user){
         if (user == null) {
-            return "User is missing";
+            return "not set";
         }
 
         Settings settings = user.getSettings();
